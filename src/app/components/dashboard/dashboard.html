@@ -1,0 +1,38 @@
+<div class="dashboard">
+
+  <h2>Dashboard Overview</h2>
+
+  <p>Welcome to your Student Management System</p>
+
+  <div class="stats-container">
+
+    <div class="stat-card blue">
+      <h3>Total Students</h3>
+      <h1>{{ totalStudents }}</h1>
+    </div>
+
+    <div class="stat-card green">
+      <h3>Total Courses</h3>
+      <h1>{{ totalCourses }}</h1>
+    </div>
+
+  </div>
+
+  <div class="recent-section">
+
+    <h3>Recent Registrations</h3>
+
+    @if (recentStudents.length === 0) {
+      <p>No students registered yet.</p>
+    }
+
+    @for (student of recentStudents; track student.id) {
+      <div class="student-item">
+        <strong>{{ student.fullName }}</strong>
+        <span>{{ student.course }}</span>
+      </div>
+    }
+
+  </div>
+
+</div>

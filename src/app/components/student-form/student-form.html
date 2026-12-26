@@ -1,0 +1,86 @@
+<h2>Student Registration Form</h2>
+
+<form #studentForm="ngForm" (ngSubmit)="saveStudent()">
+
+  <div>
+    <label for="fullName">Full Name:</label>
+
+    <input
+      id="fullName"
+      type="text"
+      name="fullName"
+      [(ngModel)]="student.fullName"
+      #nameField="ngModel"
+      required
+      minlength="2"
+      placeholder="Enter student name"
+    >
+
+    <small *ngIf="nameField.invalid && nameField.touched">
+      Name must contain at least 2 characters.
+    </small>
+  </div>
+
+  <div>
+    <label for="email">Email:</label>
+
+    <input
+      id="email"
+      type="email"
+      name="email"
+      [(ngModel)]="student.email"
+      #emailField="ngModel"
+      required
+      email
+      placeholder="Enter email"
+    >
+
+    <small *ngIf="emailField.invalid && emailField.touched">
+      Enter a valid email address.
+    </small>
+  </div>
+
+  <div>
+    <label for="course">Course:</label>
+
+    <input
+      id="course"
+      type="text"
+      name="course"
+      [(ngModel)]="student.course"
+      #courseField="ngModel"
+      required
+      placeholder="Enter course"
+    >
+
+    <small *ngIf="courseField.invalid && courseField.touched">
+      Course is required.
+    </small>
+  </div>
+
+  <div>
+    <label for="age">Age:</label>
+
+    <input
+      id="age"
+      type="number"
+      name="age"
+      [(ngModel)]="student.age"
+      #ageField="ngModel"
+      required
+      min="16"
+      max="100"
+    >
+
+    <small *ngIf="ageField.invalid && ageField.touched">
+      Age must be between 16 and 100.
+    </small>
+  </div>
+
+<button type="submit" [disabled]="studentForm.invalid">
+  {{ isEditMode ? 'Update Student' : 'Add Student' }}
+</button>
+
+</form>
+
+<p *ngIf="message">{{ message }}</p>

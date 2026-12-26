@@ -1,0 +1,58 @@
+<div class="app-layout">
+
+  <aside class="sidebar">
+
+    <h2>Student Admin</h2>
+
+    <nav>
+      <button
+        type="button"
+        [class.active]="activePage === 'dashboard'"
+        (click)="showPage('dashboard')">
+        Dashboard
+      </button>
+
+      <button
+        type="button"
+        [class.active]="activePage === 'add'"
+        (click)="showPage('add')">
+        Add Student
+      </button>
+
+      <button
+        type="button"
+        [class.active]="activePage === 'students'"
+        (click)="showPage('students')">
+        View Students
+      </button>
+    </nav>
+
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <h1>Student Management System</h1>
+    </header>
+
+    @switch (activePage) {
+
+      @case ('dashboard') {
+        <app-dashboard></app-dashboard>
+      }
+
+      @case ('add') {
+        <app-student-form
+          (studentSaved)="studentAdded()">
+        </app-student-form>
+      }
+
+      @case ('students') {
+        <app-student-list></app-student-list>
+      }
+
+    }
+
+  </main>
+
+</div>

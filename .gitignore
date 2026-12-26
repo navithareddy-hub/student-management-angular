@@ -1,0 +1,9 @@
+node_modules/
+.angular/cache/
+.env
+.env.*
+.codex/
+.cursor/
+.gemini/
+.mcp.json
+.vscode/
